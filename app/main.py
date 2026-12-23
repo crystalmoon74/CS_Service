@@ -77,7 +77,7 @@ async def chat(req: ChatRequest):
         return ChatResponse(
             session_id=session_id,
             category=state.get("category", ""),
-            response=f"처리 중 오류가 발생했습니다: {type(e).__name__}",
+            response=f"처리 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
             missing_fields=[],
             validated=False,
         )
