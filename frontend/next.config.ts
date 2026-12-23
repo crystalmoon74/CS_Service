@@ -5,8 +5,7 @@ const isProd = process.env.NODE_ENV === "production";
 const nextConfig: NextConfig = {
   output: isProd ? "export" : undefined,
   basePath: isProd ? (process.env.NEXT_PUBLIC_BASE_PATH || "") : "",
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(!isProd && { cacheComponents: true, partialPrefetching: true }),
   ...(!isProd && {
     async rewrites() {
       return [
