@@ -8,6 +8,7 @@ import uuid
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.classifier import classify_message
 from app.config import settings
 from app.graph import workflow
 from app.models import Category, ChatRequest, ChatResponse, GraphState
@@ -32,9 +33,10 @@ async def chat(req: ChatRequest):
     state["messages"] = state.get("messages", []) + [{"role": "user", "content": req.message}]
     state["response"] = ""
 
-    prev_done = state.get("validated") and not state.get("missing_fields")
+    current_cat = state.get("category", "")
 
-    if state.get("category") and state["category"] != "":
+    if current_cat:
+        prev_done = state.get("validated") and not state.get("missing_fields")
         if prev_done:
             state["category"] = ""
             state["collected_fields"] = {}
@@ -42,18 +44,27 @@ async def chat(req: ChatRequest):
             state["validated"] = False
             state["consent_given"] = False
         else:
-            category = state["category"]
-            cat_enum = Category(category)
-            if cat_enum == Category.COMPLAINT and not state.get("consent_given"):
-                if req.message.strip() in ("예", "네", "동의", "동의합니다", "yes"):
-                    state["consent_given"] = True
-                else:
-                    state["response"] = "개인정보 수집 동의가 필요합니다. 동의하시겠습니까? (예/아니오)"
-                    sessions[session_id] = state
-                    return ChatResponse(
-                        session_id=session_id, category=category,
-                        response=state["response"], missing_fields=[], validated=False,
-                    )
+            new_cat, _ = classify_message(req.message)
+            has_missing = bool(state.get("missing_fields"))
+            intent_changed = new_cat != current_cat and not (has_missing and new_cat == Category.OTHER.value)
+            if intent_changed:
+                state["category"] = ""
+                state["collected_fields"] = {}
+                state["missing_fields"] = []
+                state["validated"] = False
+                state["consent_given"] = False
+            else:
+                cat_enum = Category(current_cat)
+                if cat_enum == Category.COMPLAINT and not state.get("consent_given"):
+                    if req.message.strip() in ("예", "네", "동의", "동의합니다", "yes"):
+                        state["consent_given"] = True
+                    else:
+                        state["response"] = "개인정보 수집 동의가 필요합니다. 동의하시겠습니까? (예/아니오)"
+                        sessions[session_id] = state
+                        return ChatResponse(
+                            session_id=session_id, category=current_cat,
+                            response=state["response"], missing_fields=[], validated=False,
+                        )
 
     result = workflow.invoke(state)
     sessions[session_id] = result
