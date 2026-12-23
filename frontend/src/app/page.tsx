@@ -77,21 +77,38 @@ export default function Home() {
     setMsgs(p => [...p, { role: "user", content: msg, ts: ts() }]);
     setLoading(true);
     try {
-      const res = await fetch(`${API}/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, message: msg }),
-      });
+      let res: Response | null = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          res = await fetch(`${API}/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ session_id: sessionId, message: msg }),
+          });
+          if (res.ok) break;
+          if (res.status === 502 || res.status === 503) {
+            if (attempt === 0) setMsgs(p => [...p, { role: "bot", content: "서버를 깨우는 중입니다. 잠시만 기다려 주세요...", ts: ts() }]);
+            await new Promise(r => setTimeout(r, 5000));
+            continue;
+          }
+          break;
+        } catch {
+          if (attempt === 0) setMsgs(p => [...p, { role: "bot", content: "서버를 깨우는 중입니다. 잠시만 기다려 주세요...", ts: ts() }]);
+          await new Promise(r => setTimeout(r, 5000));
+        }
+      }
+      if (!res || !res.ok) throw new Error("fetch failed");
       const d: ChatResponse = await res.json();
       setCategory(d.category);
-      setMsgs(p => [...p, {
-        role: "bot", content: d.response,
-        category: d.category ?? undefined,
-        missingFields: d.missing_fields,
-        validated: d.validated, ts: ts(),
-      }]);
+      setMsgs(p => [
+        ...p.filter(m => m.content !== "서버를 깨우는 중입니다. 잠시만 기다려 주세요..."),
+        { role: "bot", content: d.response, category: d.category ?? undefined, missingFields: d.missing_fields, validated: d.validated, ts: ts() },
+      ]);
     } catch {
-      setMsgs(p => [...p, { role: "bot", content: "서버 연결에 실패했습니다.", ts: ts() }]);
+      setMsgs(p => [
+        ...p.filter(m => m.content !== "서버를 깨우는 중입니다. 잠시만 기다려 주세요..."),
+        { role: "bot", content: "서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.", ts: ts() },
+      ]);
     } finally {
       setLoading(false);
     }
