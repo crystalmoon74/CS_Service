@@ -1,0 +1,72 @@
+[
+  {
+    "message": "누벨리안 클리어 -2.50 도수 30박스 주문합니다",
+    "expected_category": "주문",
+    "expected_behavior": "주문 접수 완료. 응답에 제품명(누벨리안 클리어), 도수(-2.50), 수량(30박스)이 포함되어야 함."
+  },
+  {
+    "message": "렌즈 주문하고 싶습니다",
+    "expected_category": "주문",
+    "expected_behavior": "필수 필드(제품 이름, 도수 정보, 수량)를 추가로 요청해야 함. missing_fields에 3개 항목이 있어야 함."
+  },
+  {
+    "message": "주문번호 ORD-2026-1234 건 5박스 반품하고 세린보 오트 5박스로 대체 부탁합니다",
+    "expected_category": "반품/대체주문",
+    "expected_behavior": "반품/대체주문 접수 완료. 주문번호, 반품 수량, 대체 제품명, 대체 수량이 포함되어야 함."
+  },
+  {
+    "message": "반품 가능 기간이 언제인가요?",
+    "expected_category": "반품/대체주문",
+    "expected_behavior": "월별 반품 기간 정보를 반환. 이번 달 반품 기간이 명시되고, 연간 일정이 포함되어야 함."
+  },
+  {
+    "message": "어떤 렌즈 제품이 있나요?",
+    "expected_category": "상품문의",
+    "expected_behavior": "전체 제품 목록(10개)을 제품번호, 이름과 함께 반환해야 함."
+  },
+  {
+    "message": "컬러 렌즈 뭐 있어요?",
+    "expected_category": "상품문의",
+    "expected_behavior": "컬러 렌즈만 필터링하여 반환. 투명 렌즈는 제외되어야 함."
+  },
+  {
+    "message": "세린보 오트 렌즈 상세 정보 알려주세요",
+    "expected_category": "상품문의",
+    "expected_behavior": "세린보 오트 단일 제품의 상세 스펙(유형, 색상, DIA, BC, 포장 단위)을 반환."
+  },
+  {
+    "message": "이번 달 프로모션 뭐 있나요?",
+    "expected_category": "프로모션/행사",
+    "expected_behavior": "현재 진행 중인 프로모션 목록을 반환하거나 없으면 없다고 안내."
+  },
+  {
+    "message": "렌즈에 스크래치가 있어서 클레임 걸려고요",
+    "expected_category": "불만처리",
+    "expected_behavior": "개인정보 수집 동의를 먼저 요청해야 함. 수집 항목, 목적, 보유 기간이 포함되어야 함."
+  },
+  {
+    "message": "주문하면 배송 며칠 걸리나요?",
+    "expected_category": "배송",
+    "expected_behavior": "배송 정책 안내. 평일 3시 기준 익영업일/2영업일 도착 정보가 포함되어야 함."
+  },
+  {
+    "message": "영업시간이 어떻게 되나요?",
+    "expected_category": "기타",
+    "expected_behavior": "GPT-4o 자유 응답. 한국어로 자연스러운 답변을 제공해야 함."
+  },
+  {
+    "message": "거래처 등록 절차가 어떻게 되나요?",
+    "expected_category": "기타",
+    "expected_behavior": "거래처 등록 절차에 대한 안내 응답. 사람에게 넘기기에 해당하는 자유 응답."
+  },
+  {
+    "message": "이번 달 반품 기간 알려주세요",
+    "expected_category": "반품/대체주문",
+    "expected_behavior": "이번 달(12월) 반품 기간을 명확히 안내. 월별 반품 기간 목록도 포함."
+  },
+  {
+    "message": "누벨리안 클리어 렌즈 BC값이 어떻게 되나요?",
+    "expected_category": "상품문의",
+    "expected_behavior": "누벨리안 클리어의 상세 스펙을 반환. BC, DIA 등 구체적 수치가 포함되어야 함."
+  }
+]

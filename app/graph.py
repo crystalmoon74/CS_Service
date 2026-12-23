@@ -46,6 +46,30 @@ def order_handler(state: GraphState) -> dict:
 
 
 def return_handler(state: GraphState) -> dict:
+    last_msg = state["messages"][-1]["content"]
+    period_keywords = ["반품 기간", "반품 가능", "반품 언제", "반품기간", "반품가능"]
+    if any(kw in last_msg for kw in period_keywords):
+        dates = _load_json("return_dates.json")
+        today = date.today()
+        year_key = str(today.year)
+        periods = dates.get("return_periods", {}).get(year_key, {})
+        month_key = f"{today.month:02d}"
+        current = periods.get(month_key)
+        lines = []
+        for m in sorted(periods.keys()):
+            p = periods[m]
+            marker = " ◀ 이번 달" if m == month_key else ""
+            lines.append(f"  {year_key}-{m}: {p['start']} ~ {p['end']}{marker}")
+        current_info = f"\n\n이번 달({month_key}월) 반품 기간: {current['start']} ~ {current['end']}" if current else ""
+        return {
+            "missing_fields": [],
+            "response": (
+                f"반품 가능 기간 안내드립니다.{current_info}\n\n"
+                f"■ {year_key}년 월별 반품 기간 (매월 2째 주 화~금):\n" + "\n".join(lines) +
+                "\n\n반품 접수를 원하시면 말씀해 주세요."
+            ),
+            "validated": True,
+        }
     return _set_handler_fields(Category.RETURN)
 
 
