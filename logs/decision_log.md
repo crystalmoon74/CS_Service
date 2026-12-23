@@ -82,3 +82,17 @@
   1. app/data/products.json: 10개 제품 카탈로그 (products.txt 기반)
   2. product_handler: 제품명 매칭→상세 정보, 키워드 필터링, 전체 목록 반환
 - **테스트**: 전체 카탈로그 조회, 세린보 오트 상세 조회, eval F1=1.0000 유지
+
+### D-013: Public 배포 (GitHub Pages + Render)
+- **요청**: 완성된 챗봇을 Public 사이트에 배포
+- **검토 옵션**: 아티팩트 임베딩, GitHub Pages 단독, Vercel+Supabase, GitHub Pages+Render
+- **결정**: GitHub Pages (프론트엔드 정적 호스팅) + Render (FastAPI 백엔드)
+- **이유**: 무료 티어, Python 백엔드 그대로 유지, 코드 변경 최소화
+- **변경 내용**:
+  1. next.config.ts: 프로덕션 시 `output: 'export'`, basePath 지원, 개발 시 rewrites 유지
+  2. page.tsx: `NEXT_PUBLIC_API_URL` 환경변수로 API 주소 분리
+  3. requirements.txt: Render 배포용 패키지 목록
+  4. render.yaml: Render 서비스 설정 (uvicorn, 환경변수)
+  5. .github/workflows/deploy-pages.yml: GitHub Actions → Pages 자동 배포
+  6. .gitignore: Python/Node/IDE 파일 제외
+- **아키텍처**: Browser → GitHub Pages (정적 프론트) → Render (FastAPI 백엔드) → OpenAI API
