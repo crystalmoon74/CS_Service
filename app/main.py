@@ -44,7 +44,10 @@ async def chat(req: ChatRequest):
             state["validated"] = False
             state["consent_given"] = False
         else:
-            new_cat, _ = classify_message(req.message)
+            try:
+                new_cat, _ = classify_message(req.message)
+            except Exception:
+                new_cat = current_cat
             has_missing = bool(state.get("missing_fields"))
             intent_changed = new_cat != current_cat and not (has_missing and new_cat == Category.OTHER.value)
             if intent_changed:
@@ -66,7 +69,18 @@ async def chat(req: ChatRequest):
                             response=state["response"], missing_fields=[], validated=False,
                         )
 
-    result = workflow.invoke(state)
+    try:
+        result = workflow.invoke(state)
+    except Exception as e:
+        logger.exception("workflow.invoke failed")
+        sessions[session_id] = state
+        return ChatResponse(
+            session_id=session_id,
+            category=state.get("category", ""),
+            response=f"처리 중 오류가 발생했습니다: {type(e).__name__}",
+            missing_fields=[],
+            validated=False,
+        )
     sessions[session_id] = result
 
     return ChatResponse(
