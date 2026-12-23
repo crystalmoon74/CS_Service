@@ -32,19 +32,28 @@ async def chat(req: ChatRequest):
     state["messages"] = state.get("messages", []) + [{"role": "user", "content": req.message}]
     state["response"] = ""
 
+    prev_done = state.get("validated") and not state.get("missing_fields")
+
     if state.get("category") and state["category"] != "":
-        category = state["category"]
-        cat_enum = Category(category)
-        if cat_enum == Category.COMPLAINT and not state.get("consent_given"):
-            if req.message.strip() in ("예", "네", "동의", "동의합니다", "yes"):
-                state["consent_given"] = True
-            else:
-                state["response"] = "개인정보 수집 동의가 필요합니다. 동의하시겠습니까? (예/아니오)"
-                sessions[session_id] = state
-                return ChatResponse(
-                    session_id=session_id, category=category,
-                    response=state["response"], missing_fields=[], validated=False,
-                )
+        if prev_done:
+            state["category"] = ""
+            state["collected_fields"] = {}
+            state["missing_fields"] = []
+            state["validated"] = False
+            state["consent_given"] = False
+        else:
+            category = state["category"]
+            cat_enum = Category(category)
+            if cat_enum == Category.COMPLAINT and not state.get("consent_given"):
+                if req.message.strip() in ("예", "네", "동의", "동의합니다", "yes"):
+                    state["consent_given"] = True
+                else:
+                    state["response"] = "개인정보 수집 동의가 필요합니다. 동의하시겠습니까? (예/아니오)"
+                    sessions[session_id] = state
+                    return ChatResponse(
+                        session_id=session_id, category=category,
+                        response=state["response"], missing_fields=[], validated=False,
+                    )
 
     result = workflow.invoke(state)
     sessions[session_id] = result
