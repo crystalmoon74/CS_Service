@@ -1,0 +1,18 @@
+[
+  {"message": "AquaClear 렌즈 -1.75 도수 15박스 주문합니다", "expected": "주문"},
+  {"message": "주문번호 ORD-2026-9999 반품 3박스, NaturalFit으로 3박스 대체 요청합니다", "expected": "반품/대체주문"},
+  {"message": "변색 렌즈 취급하시나요?", "expected": "상품문의"},
+  {"message": "올해 연말 특별 프로모션이 있나요?", "expected": "프로모션/행사"},
+  {"message": "주문한 지 2주가 넘었는데 아직 배송이 안 됐습니다", "expected": "불만처리"},
+  {"message": "반품 가능 기간이 언제인가요?", "expected": "반품/대체주문"},
+  {"message": "ClearVision Pro 렌즈 -4.00 10박스 급하게 필요합니다", "expected": "주문"},
+  {"message": "지난달 주문한 EcoLens 8박스 불량이라 반품하고 AquaClear 8박스로 교체 부탁합니다", "expected": "반품/대체주문"},
+  {"message": "ProVision 렌즈 최소 주문 수량이 몇 박스인가요?", "expected": "상품문의"},
+  {"message": "신규 거래처 할인 혜택이 있다고 들었는데요", "expected": "프로모션/행사"},
+  {"message": "받은 렌즈 도수가 주문한 것과 다릅니다. 어떻게 처리해 주실 건가요?", "expected": "불만처리"},
+  {"message": "카탈로그 PDF 보내주실 수 있나요?", "expected": "기타"},
+  {"message": "WinterClear 렌즈 -0.50 25박스 견적 요청합니다", "expected": "주문"},
+  {"message": "ORD-2027-0101 주문 건 렌즈 12박스 전량 반품하고 ProVision으로 12박스 재주문합니다", "expected": "반품/대체주문"},
+  {"message": "도수 렌즈 납기가 보통 며칠 걸리나요?", "expected": "배송"},
+  {"message": "지방 배송도 익일 도착 가능한가요?", "expected": "배송"}
+]

@@ -1,0 +1,84 @@
+{
+  "promotions": [
+    {
+      "id": "PROMO-2026-12-01",
+      "title": "연말 대감사 10+1",
+      "period": {"start": "2026-12-01", "end": "2026-12-31"},
+      "description": "모든 도수 렌즈 10박스 구매 시 1박스 무료 증정",
+      "category": "도수 렌즈",
+      "min_qty": 10
+    },
+    {
+      "id": "PROMO-2026-12-02",
+      "title": "겨울 신제품 출시 기념 15% 할인",
+      "period": {"start": "2026-12-01", "end": "2026-12-31"},
+      "description": "WinterClear UV 시리즈 첫 주문 15% 할인",
+      "category": "신제품",
+      "min_qty": 1
+    },
+    {
+      "id": "PROMO-2026-12-03",
+      "title": "대량 구매 볼륨 할인",
+      "period": {"start": "2026-12-01", "end": "2026-12-31"},
+      "description": "50박스 이상 주문 시 박스당 2,000원 추가 할인",
+      "category": "전체",
+      "min_qty": 50
+    },
+    {
+      "id": "PROMO-2026-12-04",
+      "title": "연말 번들 패키지",
+      "period": {"start": "2026-12-15", "end": "2026-12-31"},
+      "description": "근용+원용 렌즈 세트 주문 시 10% 할인",
+      "category": "도수 렌즈",
+      "min_qty": 5
+    },
+    {
+      "id": "PROMO-2026-12-05",
+      "title": "12월 신규 거래처 웰컴 혜택",
+      "period": {"start": "2026-12-01", "end": "2026-12-31"},
+      "description": "신규 거래처 첫 주문 무료 배송 + 샘플 키트 제공",
+      "category": "전체",
+      "min_qty": 1
+    },
+    {
+      "id": "PROMO-2027-01-01",
+      "title": "새해 첫 주문 5% 할인",
+      "period": {"start": "2027-01-01", "end": "2027-01-31"},
+      "description": "2027년 1월 첫 주문 건 5% 할인 적용",
+      "category": "전체",
+      "min_qty": 1
+    },
+    {
+      "id": "PROMO-2027-01-02",
+      "title": "재고 정리 특가 (구 모델)",
+      "period": {"start": "2027-01-05", "end": "2027-01-31"},
+      "description": "2026년 모델 렌즈 최대 25% 할인",
+      "category": "구 모델",
+      "min_qty": 10
+    },
+    {
+      "id": "PROMO-2027-01-03",
+      "title": "1월 대량 구매 보너스",
+      "period": {"start": "2027-01-01", "end": "2027-01-31"},
+      "description": "100박스 이상 주문 시 5박스 추가 증정",
+      "category": "전체",
+      "min_qty": 100
+    },
+    {
+      "id": "PROMO-2027-01-04",
+      "title": "블루라이트 차단 렌즈 프로모션",
+      "period": {"start": "2027-01-10", "end": "2027-01-31"},
+      "description": "블루라이트 차단 렌즈 20박스 이상 주문 시 10% 할인",
+      "category": "기능성 렌즈",
+      "min_qty": 20
+    },
+    {
+      "id": "PROMO-2027-01-05",
+      "title": "장기 거래처 감사 혜택",
+      "period": {"start": "2027-01-01", "end": "2027-01-31"},
+      "description": "1년 이상 거래처 대상 추가 3% 할인",
+      "category": "전체",
+      "min_qty": 1
+    }
+  ]
+}
