@@ -5,7 +5,7 @@
 | 항목 | 링크 / 경로 |
 |------|-------------|
 | 데모 사이트 (프론트엔드) | https://crystalmoon74.github.io/CS_Service/ |
-| 백엔드 API | *(Render 배포 후 URL 추가)* |
+| 백엔드 API | https://cs-chatbot-api.onrender.com |
 | GitHub 저장소 | https://github.com/crystalmoon74/CS_Service |
 
 | 제출물 | 경로 | 설명 |
