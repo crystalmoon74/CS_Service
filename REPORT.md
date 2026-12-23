@@ -227,8 +227,28 @@ graph TD
 
 ### 화면 캡처
 
-> *데모 사이트 접속 후 캡처 추가 예정*
-> 접속: https://crystalmoon74.github.io/CS_Service/
+#### 환영 화면
+초기 접속 시 로고, 인사말, 퀵 액션 카드 4개(렌즈 주문·상품 조회·프로모션·배송 안내), 인기 제품 5종이 표시된다.
+
+![환영 화면 — 인사말과 퀵 액션 카드](docs/screenshots/01_welcome.jpg)
+
+![환영 화면 — 인기 제품 카드와 입력란](docs/screenshots/02_welcome_bottom.jpg)
+
+#### 상품 조회 (1턴 완결)
+"어떤 렌즈 제품이 있나요?" → 10개 전체 카탈로그를 제품번호·이름·컬러·타입과 함께 반환한다.
+
+![상품 조회 — 전체 카탈로그 반환](docs/screenshots/03_product_query.jpg)
+
+#### 주문 접수 (멀티턴)
+1턴: "렌즈 주문하고 싶습니다" → 필수 필드(제품 이름, 도수 정보, 수량) 수집 요청 + 미입력 필드 배지 표시.
+
+![주문 1턴 — 필수 필드 수집 요청](docs/screenshots/04_order_fields.jpg)
+
+2턴: "누벨리안 클리어 -3.00 100박스" → 필드 추출·검증 후 주문 접수 완료 확인.
+
+![주문 멀티턴 — 사용자 추가 입력](docs/screenshots/05_order_multiturn.jpg)
+
+![주문 완료 — 접수 확인 메시지](docs/screenshots/06_order_complete.jpg)
 
 ---
 
