@@ -52,10 +52,14 @@ export default function Home() {
   const [msgs, setMsgs] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
+  const [sessionId, setSessionId] = useState("");
   const [category, setCategory] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    setSessionId(crypto.randomUUID());
+  }, []);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -67,7 +71,7 @@ export default function Home() {
 
   const send = useCallback(async (text?: string) => {
     const msg = (text ?? input).trim();
-    if (!msg || loading) return;
+    if (!msg || loading || !sessionId) return;
     setInput("");
     if (inputRef.current) { inputRef.current.style.height = "auto"; }
     setMsgs(p => [...p, { role: "user", content: msg, ts: ts() }]);
